@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - '.vscode/**'
+      - '.idea/**'
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  dikihealth-algorand-project-contracts-validate:
+    name: Run dikihealth-algorand-project-contracts release
+    secrets: inherit
+    uses: ./.github/workflows/dikihealth-algorand-project-contracts-ci.yaml
+
+  dikihealth-algorand-project-contracts-release:
+    name: Run dikihealth-algorand-project-contracts release
+    secrets: inherit
+    uses: ./.github/workflows/dikihealth-algorand-project-contracts-cd.yaml
+    needs: dikihealth-algorand-project-contracts-validate
+
+  dikihealth-algorand-project-frontend-validate:
+    name: Run dikihealth-algorand-project-frontend release
+    secrets: inherit
+    uses: ./.github/workflows/dikihealth-algorand-project-frontend-ci.yaml
+
+  dikihealth-algorand-project-frontend-release:
+    name: Run dikihealth-algorand-project-frontend release
+    secrets: inherit
+    uses: ./.github/workflows/dikihealth-algorand-project-frontend-cd.yaml
+    needs: dikihealth-algorand-project-frontend-validate

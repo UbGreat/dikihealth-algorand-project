@@ -1,0 +1,14 @@
+name: Pull Request validation
+
+on: [pull_request]
+
+
+jobs:
+  dikihealth-algorand-project-contracts-ci:
+    name: Run dikihealth-algorand-project-contracts validation
+    uses: ./.github/workflows/dikihealth-algorand-project-contracts-ci.yaml
+
+  dikihealth-algorand-project-frontend-ci:
+    name: Run dikihealth-algorand-project-frontend validation
+    uses: ./.github/workflows/dikihealth-algorand-project-frontend-ci.yaml
+
